@@ -1,0 +1,46 @@
+---
+title: "RLab 01, Beamlak Tekle"
+author: "Beamlak Tekle"
+date: "9/2/2025"
+format: pdf
+  pdf:
+	output-file: "RLab 01, Beamlak Tekle"
+	output-ext: "pdf"
+editor: source
+---
+
+# Lab Assignment
+
+#### 3. Use the "summary" command to get a basic summary of each of the variables in the TitanicSurvival data set. Note that the type of summary you get depends on the data type of each variable.
+
+```{r}
+summary(TitanicSurvival)
+```
+
+#### 4. Use the ? operator to read about the "table" command. Then create a table that shows the number of people who survived and didn't survive in each passenger class. What pattern do you see in the data?
+
+```{r}
+?table
+table(TitanicSurvival$survived, TitanicSurvival$passengerClass)
+```
+
+The pattern that I see in this data is that the number of people who did not survive increase as the class go down. The number of people who didn't survive in the 1st class was 123, then in the 2nd class was 158 and in the 3rd class was 528.
+
+#### 5. Use the "hist" command to make a histogram of ages. Do you notice anything interesting in the shape of the histogram?
+
+```{r}
+hist(TitanicSurvival$age)
+```
+
+The histogram of ages is left-skewed. It shows that there were many people between the age of 15 to 35.
+
+#### 6. Use the ? operator to learn about the "boxplot" command. Hint: Often the examples at the end of the help file are especially helpful. Make side-by-side boxplots that show the distribution of ages for survivors and for those who didn't survive. Does it appear that there is a difference in the age distribution of the two groups?
+
+```{r}
+?boxplot
+boxplot(TitanicSurvival$age ~ TitanicSurvival$survived)
+```
+
+There doesn’t appear to be a strong difference in age distribution between survivors and non-survivors. However,looking closely,there were slightly more very young survivors than very young non-survivors.
+
+------------------------------------------------------------------------
